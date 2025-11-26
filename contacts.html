@@ -6,266 +6,88 @@
     <meta name="description" content="Страница для связи с Бовиным Кириллом">
     <meta name="keywords" content="контакты, обратная связь, написать письмо">
     <title>Контакты - Написать мне</title>
-    <style>
-        .error-message {
-            color: red;
-            font-size: 14px;
-            margin-top: 5px;
-            display: none;
-        }
-        .error-field {
-            border-color: red !important;
-            box-shadow: 0 0 5px rgba(255, 0, 0, 0.3);
-        }
-        input, select, textarea {
-            border: 1px solid #ccc;
-            padding: 5px;
-            border-radius: 3px;
-        }
-    </style>
+    <link rel="icon" type="image/png" sizes="16x16" href="Images/favicon-16x16.png">
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <!-- Навигационное меню -->
-    <nav>
-        <a href="index.html">Главная</a> |
-        <a href="interests.html">Увлечения</a> |
-        <a href="contacts.html">Контакты</a>
-    </nav>
+    <div class="container">
+        <header class="site-header">
+            <h1>Бовин Кирилл Вячеславович</h1>
+        </header>
 
-    <h1>Бовин Кирилл Вячеславович</h1>
-    <h2>Написать мне</h2>
-    
-    <form id="contactForm" action="#" method="post">
-        <label for="name">Имя отправителя:</label>
-        <input type="text" id="name" name="name" required>
-        <div id="nameError" class="error-message">Поле обязательно для заполнения</div>
-        <br><br>
+        <nav class="site-nav">
+            <ul class="nav-menu">
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="interests.html">Увлечения</a></li>
+                <li><a href="contacts.html">Контакты</a></li>
+            </ul>
+        </nav>
 
-        <label for="email">Email:</label>
-        <input type="email" id="email" name="email" required>
-        <div id="emailError" class="error-message">Введите корректный email адрес</div>
-        <br><br>
-
-        <label for="phone">Телефон:</label>
-        <input type="tel" id="phone" name="phone" pattern="\+7\s?[0-9]{3}\s?[0-9]{3}\s?[0-9]{2}\s?[0-9]{2}" 
-               placeholder="+7 900 123 45 67" maxlength="16" required>
-        <div id="phoneError" class="error-message">Введите номер в формате: +7 900 123 45 67</div>
-        <br><br>
-
-        <label>Как обращаться:</label>
-        <input type="radio" id="male" name="gender" value="Уважаемый" required>
-        <label for="male">Уважаемый</label>
-        <input type="radio" id="female" name="gender" value="Уважаемая">
-        <label for="female">Уважаемая</label>
-        <div id="genderError" class="error-message">Выберите обращение</div>
-        <br><br>
-
-        <label for="topic">Тематика письма:</label>
-        <select id="topic" name="topic" required>
-            <option value="">-- Выберите тему --</option>
-            <option value="Жалоба">Жалоба</option>
-            <option value="Предложения">Предложения</option>
-            <option value="Дружба">Дружба</option>
-            <option value="Совместный проект">Совместный проект</option>
-        </select>
-        <div id="topicError" class="error-message">Выберите тематику письма</div>
-        <br><br>
-
-        <label for="message">Сообщение:</label><br>
-        <textarea id="message" name="message" rows="5" cols="40" required></textarea>
-        <div id="messageError" class="error-message">Поле обязательно для заполнения</div>
-        <br><br>
-
-        <label for="file">Прикрепить файл:</label>
-        <input type="file" id="file" name="file"><br><br>
-
-        <input type="checkbox" id="consent" name="consent" required>
-        <label for="consent">Согласен на обработку персональных данных</label>
-        <div id="consentError" class="error-message">Необходимо согласие на обработку персональных данных</div>
-        <br><br>
-
-        <button type="submit" id="submitBtn">Отправить письмо</button>
-    </form>
-
-    <script>
-        // Маска для телефона
-        const phoneInput = document.getElementById('phone');
-        
-        phoneInput.addEventListener('input', function(e) {
-            // Удаляем все символы, кроме цифр и +
-            let value = e.target.value.replace(/[^\d+]/g, '');
+        <main class="main-content">
+            <h2>Написать мне</h2>
             
-            // Ограничиваем длину
-            if (value.length > 12 && !value.startsWith('+7')) {
-                value = value.substring(0, 12);
-            } else if (value.length > 16) {
-                value = value.substring(0, 16);
-            }
-            
-            // Форматируем номер
-            if (value.startsWith('+7')) {
-                if (value.length > 2) value = '+7 ' + value.substring(2);
-                if (value.length > 6) value = value.substring(0, 6) + ' ' + value.substring(6);
-                if (value.length > 10) value = value.substring(0, 10) + ' ' + value.substring(10);
-                if (value.length > 13) value = value.substring(0, 13) + ' ' + value.substring(13);
-            }
-            
-            e.target.value = value;
-        });
+            <form id="contactForm" class="contact-form" action="#" method="post">
+                <div class="form-group">
+                    <label for="name">Имя отправителя:</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
 
-        // Запрет ввода букв и лишних символов
-        phoneInput.addEventListener('keydown', function(e) {
-            // Разрешаем: backspace, delete, tab, escape, enter
-            if ([46, 8, 9, 27, 13].indexOf(e.keyCode) !== -1 ||
-                // Разрешаем: Ctrl+A, Ctrl+C, Ctrl+V, Ctrl+X
-                (e.keyCode === 65 && e.ctrlKey === true) ||
-                (e.keyCode === 67 && e.ctrlKey === true) ||
-                (e.keyCode === 86 && e.ctrlKey === true) ||
-                (e.keyCode === 88 && e.ctrlKey === true) ||
-                // Разрешаем: домашняя, конец, лево, право
-                (e.keyCode >= 35 && e.keyCode <= 39)) {
-                return;
-            }
-            
-            // Запрещаем все, кроме цифр и +
-            if ((e.shiftKey || (e.keyCode < 48 || e.keyCode > 57)) && 
-                (e.keyCode < 96 || e.keyCode > 105) && 
-                e.keyCode !== 187 && e.keyCode !== 107) {
-                e.preventDefault();
-            }
-        });
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
 
-        // Валидация формы при отправке
-        const contactForm = document.getElementById('contactForm');
-        const consentCheckbox = document.getElementById('consent');
-        let isFormValidated = false;
+                <div class="form-group">
+                    <label for="phone">Телефон:</label>
+                    <input type="tel" id="phone" name="phone" pattern="\+7\s?[0-9]{3}\s?[0-9]{3}\s?[0-9]{2}\s?[0-9]{2}" 
+                           placeholder="+7 900 123 45 67" maxlength="16" required>
+                </div>
 
-        contactForm.addEventListener('submit', function(e) {
-            e.preventDefault();
-            isFormValidated = true;
-            
-            // Сбрасываем все ошибки
-            resetErrors();
-            
-            let hasErrors = false;
+                <div class="form-group">
+                    <label>Как обращаться:</label>
+                    <div class="radio-group">
+                        <input type="radio" id="male" name="gender" value="Уважаемый" required>
+                        <label for="male">Уважаемый</label>
+                        <input type="radio" id="female" name="gender" value="Уважаемая">
+                        <label for="female">Уважаемая</label>
+                    </div>
+                </div>
 
-            // Проверка обязательных полей
-            const requiredFields = [
-                { element: document.getElementById('name'), error: document.getElementById('nameError') },
-                { element: document.getElementById('email'), error: document.getElementById('emailError') },
-                { element: document.getElementById('phone'), error: document.getElementById('phoneError') },
-                { element: document.getElementById('topic'), error: document.getElementById('topicError') },
-                { element: document.getElementById('message'), error: document.getElementById('messageError') }
-            ];
+                <div class="form-group">
+                    <label for="topic">Тематика письма:</label>
+                    <select id="topic" name="topic" required>
+                        <option value="">-- Выберите тему --</option>
+                        <option value="Жалоба">Жалоба</option>
+                        <option value="Предложения">Предложения</option>
+                        <option value="Дружба">Дружба</option>
+                        <option value="Совместный проект">Совместный проект</option>
+                    </select>
+                </div>
 
-            requiredFields.forEach(field => {
-                if (!field.element.value.trim()) {
-                    showError(field.element, field.error);
-                    hasErrors = true;
-                }
-            });
+                <div class="form-group">
+                    <label for="message">Сообщение:</label>
+                    <textarea id="message" name="message" rows="5" required></textarea>
+                </div>
 
-            // Проверка radio кнопок
-            const genderSelected = document.querySelector('input[name="gender"]:checked');
-            if (!genderSelected) {
-                showError(document.getElementById('male'), document.getElementById('genderError'));
-                hasErrors = true;
-            }
+                <div class="form-group">
+                    <label for="file">Прикрепить файл:</label>
+                    <input type="file" id="file" name="file" class="file-input">
+                </div>
 
-            // Проверка согласия
-            if (!consentCheckbox.checked) {
-                showError(consentCheckbox, document.getElementById('consentError'));
-                hasErrors = true;
-            }
+                <div class="form-group">
+                    <div class="consent-group">
+                        <input type="checkbox" id="consent" name="consent" required>
+                        <label for="consent">Согласен на обработку персональных данных</label>
+                    </div>
+                </div>
 
-            // Проверка email формата
-            const email = document.getElementById('email');
-            if (email.value && !isValidEmail(email.value)) {
-                showError(email, document.getElementById('emailError'));
-                hasErrors = true;
-            }
+                <button type="submit" class="submit-btn">Отправить письмо</button>
+            </form>
+        </main>
 
-            // Проверка телефона
-            if (phoneInput.value && !isValidPhone(phoneInput.value)) {
-                showError(phoneInput, document.getElementById('phoneError'));
-                hasErrors = true;
-            }
-
-            if (!hasErrors) {
-                // Если ошибок нет, можно отправить форму
-                alert('Форма успешно отправлена!');
-                contactForm.reset();
-                isFormValidated = false;
-            }
-        });
-
-        // Функции для валидации
-        function isValidEmail(email) {
-            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-            return emailRegex.test(email);
-        }
-
-        function isValidPhone(phone) {
-            const phoneRegex = /^\+7\s?\d{3}\s?\d{3}\s?\d{2}\s?\d{2}$/;
-            return phoneRegex.test(phone);
-        }
-
-        function showError(element, errorElement) {
-            element.classList.add('error-field');
-            errorElement.style.display = 'block';
-            
-            // Прокручиваем к первой ошибке
-            if (!document.querySelector('.error-field:first-of-type')) {
-                element.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            }
-        }
-
-        function resetErrors() {
-            // Убираем подсветку ошибок со всех полей
-            const errorFields = document.querySelectorAll('.error-field');
-            errorFields.forEach(field => {
-                field.classList.remove('error-field');
-            });
-            
-            // Скрываем все сообщения об ошибках
-            const errorMessages = document.querySelectorAll('.error-message');
-            errorMessages.forEach(message => {
-                message.style.display = 'none';
-            });
-        }
-
-        // Убираем ошибки при вводе в поля
-        const formFields = contactForm.querySelectorAll('input, select, textarea');
-        formFields.forEach(field => {
-            field.addEventListener('input', function() {
-                if (isFormValidated) {
-                    this.classList.remove('error-field');
-                    const errorId = this.id + 'Error';
-                    const errorElement = document.getElementById(errorId);
-                    if (errorElement) {
-                        errorElement.style.display = 'none';
-                    }
-                }
-            });
-        });
-
-        // Для radio кнопок
-        const genderRadios = document.querySelectorAll('input[name="gender"]');
-        genderRadios.forEach(radio => {
-            radio.addEventListener('change', function() {
-                if (isFormValidated) {
-                    document.getElementById('genderError').style.display = 'none';
-                }
-            });
-        });
-
-        // Для checkbox согласия
-        consentCheckbox.addEventListener('change', function() {
-            if (isFormValidated) {
-                this.classList.remove('error-field');
-                document.getElementById('consentError').style.display = 'none';
-            }
-        });
-    </script>
+        <footer class="site-footer">
+            <p>&copy; 2024 Бовин Кирилл. Все права защищены.</p>
+        </footer>
+    </div>
 </body>
 </html>

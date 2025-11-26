@@ -6,28 +6,64 @@
     <meta name="description" content="Персональная визитная карточка Бовина Кирилла Вячеславовича">
     <meta name="keywords" content="визитная карточка, резюме, контакты, Бовин Кирилл">
     <title>Главная - Моя визитная карточка</title>
+    <link rel="icon" type="image/png" sizes="16x16" href="Images/favicon-16x16.png">
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <!-- Навигационное меню -->
-    <nav>
-        <a href="index.html">Главная</a> |
-        <a href="interests.html">Увлечения</a> |
-        <a href="contacts.html">Контакты</a>
-    </nav>
+    <div class="container">
+        <!-- Шапка -->
+        <header class="site-header">
+            <h1>Бовин Кирилл Вячеславович</h1>
+        </header>
 
-    <h1>Бовин Кирилл Вячеславович</h1>
-    <h2>Личные данные</h2>
-    
-    <p><strong>Направление подготовки:</strong> 09.03.03 Прикладная информатика</p>
-    <p><strong>Профиль:</strong> Бизнес информатика</p>
-    <p><strong>Дата рождения:</strong> 16.05.2004</p>
-    <img src="Images/i_am.jpg" alt="Фотография Бовина Кирилла" width="250" height="250">
-    <p><strong>Название колледжа:</strong> Многопрофильный колледж</p>
-    <p><strong>Родной город:</strong> Магнитогорск</p>
-    <p><strong>Телефон:</strong> +79512398484</p>
-    <p><strong>Почта:</strong> kirillbovin92@gmail.com</p>
-    
-    <h3>Социальные сети</h3>
-    <a href="https://vk.com/s_o_v_a_174" target="_blank">Ссылка на ВК</a>
+        <!-- Навигация -->
+        <nav class="site-nav">
+            <ul class="nav-menu">
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="interests.html">Увлечения</a></li>
+                <li><a href="contacts.html">Контакты</a></li>
+            </ul>
+        </nav>
+
+        <!-- Основной контент -->
+        <main class="main-content">
+            <h2>Личные данные</h2>
+            
+            <!-- Флекс-контейнер 1 -->
+            <div class="personal-info">
+                <div class="info-item">
+                    <strong>Направление подготовки:</strong> 09.03.03 Прикладная информатика
+                </div>
+                <div class="info-item">
+                    <strong>Профиль:</strong> Бизнес информатика
+                </div>
+                <div class="info-item">
+                    <strong>Дата рождения:</strong> 16.05.2004
+                </div>
+            </div>
+
+            <!-- Фото и основная информация -->
+            <div class="profile-section">
+                <img src="Images/i_am.jpg" alt="Фотография Бовина Кирилла" class="profile-photo">
+                <div class="profile-details">
+                    <p><strong>Название колледжа:</strong> Многопрофильный колледж</p>
+                    <p><strong>Родной город:</strong> Магнитогорск</p>
+                    <p><strong>Телефон:</strong> +79512398484</p>
+                    <p><strong>Почта:</strong> kirillbovin92@gmail.com</p>
+                </div>
+            </div>
+
+            <!-- Социальные сети -->
+            <div class="social-section">
+                <h3>Социальные сети</h3>
+                <a href="https://vk.com/s_o_v_a_174" target="_blank" class="social-link">Ссылка на ВК</a>
+            </div>
+        </main>
+
+        <!-- Футер -->
+        <footer class="site-footer">
+            <p>&copy; 2024 Бовин Кирилл. Все права защищены.</p>
+        </footer>
+    </div>
 </body>
 </html>
